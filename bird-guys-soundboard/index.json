@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "plugins": [
+    {
+      "id": "echo",
+      "name": "Echo (soundboard)",
+      "description": "Adds an echo to soundboard sounds. Off until you tick Enable.",
+      "version": "1.1",
+      "authors": [
+        "bird guy.cs",
+        "Claude"
+      ],
+      "permissions": [],
+      "sha256": "53b4aa825807214fb93c700e8b889f86487d2e32f0acd0196a48daacd4d3a2ac"
+    },
+    {
+      "id": "mic_eq",
+      "name": "Mic EQ",
+      "description": "Shape your mic: 5-band EQ, filters, compressor, distortion, bit crusher, pitch, robot, hiss / hum / crackle, dropouts and presets. Off until you tick Enable.",
+      "version": "2.0",
+      "authors": [
+        "bird guy.cs",
+        "Claude"
+      ],
+      "permissions": [],
+      "sha256": "f05e98d0376c5d543f27b6b1fb72f2405b2f5a31cfd12a3a09c0f0a46e9a5522"
+    },
+    {
+      "id": "random_sound",
+      "name": "Random Sound",
+      "description": "A button (in the sidebar and here) that plays a random sound from the selected folder.",
+      "version": "1.3",
+      "authors": [
+        "bird guy.cs",
+        "Claude"
+      ],
+      "permissions": [],
+      "sha256": "541cdddcb60171a22e568e067959a3728139750876d89b89c8a14e407f7ac6e2"
+    },
+    {
+      "id": "screenkey",
+      "name": "Waveshare ScreenKey",
+      "description": "Use a Waveshare SK18 ScreenKey as a sound pad. Plug it in; it connects automatically.",
+      "version": "2.8",
+      "authors": [
+        "bird guy.cs",
+        "Claude"
+      ],
+      "permissions": [
+        "serial:1d6b:0104",
+        "wallpaper"
+      ],
+      "sha256": "24294c74a3fff69c1addf24e97f0b2d742f8f3d9877ce852a08a325d063f2684"
+    },
+    {
+      "id": "vr",
+      "name": "VR (OpenXR / SteamVR)",
+      "description": "Soundboard on your wrist in VR: point your other controller's laser at a key and pull the trigger. OpenXR overlays (Monado / WiVRn) or SteamVR (with a dashboard tab).",
+      "version": "2.6",
+      "authors": [
+        "bird guy.cs",
+        "Claude"
+      ],
+      "permissions": [
+        "vr"
+      ],
+      "sha256": "911bb6426eb49aed279fdc564e452a4cebb4e256739c0b57d16b7986062a3f15"
+    }
+  ]
+}
