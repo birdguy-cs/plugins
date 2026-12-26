@@ -34,6 +34,7 @@ def entry(path):
         "version": const(src, "VERSION"),
         "authors": const(src, "AUTHORS"),
         "permissions": const(src, "PERMISSIONS", []),
+        "size": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
     }
     if not e["authors"]:

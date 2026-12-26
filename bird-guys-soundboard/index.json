@@ -11,6 +11,7 @@
         "Claude"
       ],
       "permissions": [],
+      "size": 1021,
       "sha256": "53b4aa825807214fb93c700e8b889f86487d2e32f0acd0196a48daacd4d3a2ac"
     },
     {
@@ -23,6 +24,7 @@
         "Claude"
       ],
       "permissions": [],
+      "size": 9177,
       "sha256": "f05e98d0376c5d543f27b6b1fb72f2405b2f5a31cfd12a3a09c0f0a46e9a5522"
     },
     {
@@ -35,6 +37,7 @@
         "Claude"
       ],
       "permissions": [],
+      "size": 919,
       "sha256": "541cdddcb60171a22e568e067959a3728139750876d89b89c8a14e407f7ac6e2"
     },
     {
@@ -50,6 +53,7 @@
         "serial:1d6b:0104",
         "wallpaper"
       ],
+      "size": 42982,
       "sha256": "24294c74a3fff69c1addf24e97f0b2d742f8f3d9877ce852a08a325d063f2684"
     },
     {
@@ -64,6 +68,7 @@
       "permissions": [
         "vr"
       ],
+      "size": 19144,
       "sha256": "911bb6426eb49aed279fdc564e452a4cebb4e256739c0b57d16b7986062a3f15"
     }
   ]
