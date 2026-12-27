@@ -106,6 +106,56 @@ Built-in DSP helpers (fast, native):
 | `sample_rate()` | 48000 |
 
 | `voice_fx()` | a whole voice effects chain (below) |
+| `chain([...])` | your own effect from building blocks (below) |
+
+### Building an effect: `chain([...])`
+
+List the effects you want in order. The app runs the whole chain natively, in stereo:
+
+```rhai
+fn init() {
+    this.fx = chain([
+        #{ fx: "filter", name: "cut", kind: "highpass", freq: 300.0 },
+        #{ fx: "echo", delay: 0.3, decay: 0.5 },
+        #{ fx: "reverb", room_size: 90.0, wet_db: -6.0 },
+        #{ fx: "limiter" },
+    ]);
+    set_effect("mic", this.fx);   // or "sounds"; set_effect("mic", ()) takes it off again
+}
+fn on_ui(id, value) { this.fx.set("echo", "decay", value); }   // while it plays
+```
+
+With `set_effect` the app runs the chain by itself, so it never waits for your script (a
+`process_mic` / `process_sounds` call is skipped while the script is busy, e.g. drawing its
+controls). This is the best way to do effects. To mix a chain with your own code, call
+`fx.process(samples)` in `process_mic` / `process_sounds` instead; if you use both, the
+`set_effect` chain runs first.
+
+`fx.set(name, knob, value)` changes a knob, `fx.get(name, knob)` reads it, `fx.reset()` silences
+echoes and tails, and `fx_blocks()` is a map of every effect with its knobs and defaults. An effect's
+`name` is its `fx` unless you give one. Numbers out of range are limited; a wrong name is an error.
+A copy of a chain is the same chain: make a second `chain` for a second sound.
+
+Every effect also has `on` (true / false) and `mix` (0 = original, 1 = only the effect).
+
+| `fx` | knobs |
+|---|---|
+| `gain` | `db` (-60 = silent .. 40), `pan` (-1 left .. 1 right) |
+| `filter` | `kind` (`lowpass`, `highpass`, `bandpass`, `notch`, `peak`, `lowshelf`, `highshelf`), `freq` (Hz), `q`, `gain_db` (peak / shelves) |
+| `echo` | `delay` (seconds, up to 5), `decay` (0 .. 0.95), `ping_pong` (`off`, `on`) |
+| `reverb` | `room_size`, `reverberance`, `damping`, `tone_low`, `tone_high`, `width` (0 .. 100), `pre_delay` (ms, up to 200), `wet_db`, `dry_db` (-60 = off .. 10): the controls of Audacity's Reverb |
+| `wobble` | `delay_ms`, `depth_ms`, `rate_hz`, `feedback`: vibrato; with `mix: 0.5` a chorus, or a flanger with a short delay and feedback |
+| `tremolo` | `kind` (`volume`, `ring` = robot, `pan`), `rate_hz`, `depth` (0 .. 1) |
+| `pitch` | `semitones` (-24 .. 24) |
+| `compressor` | `threshold_db`, `ratio`, `attack_ms`, `release_ms`, `makeup_db` |
+| `gate` | `threshold_db`, `attack_ms`, `release_ms` |
+| `distort` | `kind` (`soft`, `hard`, `broken`, `fuzz`), `drive_db`, `output_db` |
+| `crush` | `bits`, `downsample` |
+| `width` | `width` (0 mono, 1 unchanged, 2 extra wide) |
+| `limiter` | `ceiling_db` |
+| `parallel` | `chains: [[...], [...]]`: each gets the same input, and their outputs are added up |
+
+At most 64 effects per chain.
 
 `voice_fx()` runs a full chain natively: input gain -> pitch -> 5-band EQ -> compressor ->
 distortion -> bit crusher / sample-rate reducer -> ring modulator -> hiss / crackle / hum ->

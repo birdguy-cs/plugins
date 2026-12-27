@@ -5,7 +5,7 @@ included with the soundboard itself.
 
 | plugin | what it does | permissions |
 |---|---|---|
-| [Echo](plugins/echo.rhai) | echo on soundboard sounds | none |
+| [Echo](plugins/echo.rhai) | room reverb and echo on soundboard sounds, your mic, or both, each with its own settings | none |
 | [Mic EQ](plugins/mic_eq.rhai) | EQ, filters, compressor and voice effects for your mic | none |
 | [Random Sound](plugins/random_sound.rhai) | a button that plays a random sound | none |
 | [Waveshare ScreenKey](plugins/screenkey.rhai) | an SK18 ScreenKey as a sound pad | that USB device, wallpaper |

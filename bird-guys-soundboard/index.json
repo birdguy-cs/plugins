@@ -3,16 +3,16 @@
   "plugins": [
     {
       "id": "echo",
-      "name": "Echo (soundboard)",
-      "description": "Adds an echo to soundboard sounds. Off until you tick Enable.",
-      "version": "1.1",
+      "name": "Echo",
+      "description": "Puts soundboard sounds, your mic, or both in a room: room size, reverberance, damping, tone, wet / dry, echo delay and presets, like Audacity. Separate settings for each. Off until you switch one on.",
+      "version": "2.0",
       "authors": [
         "bird guy.cs",
         "Claude"
       ],
       "permissions": [],
-      "size": 1021,
-      "sha256": "53b4aa825807214fb93c700e8b889f86487d2e32f0acd0196a48daacd4d3a2ac"
+      "size": 6490,
+      "sha256": "34ad592fd2c5ecc148d5487ee6f7eae9aa3f43a08ee261927c89c14e7530def3"
     },
     {
       "id": "mic_eq",
